@@ -30,7 +30,7 @@ jobs:
             -e MYSQL_HOST=mysql \
             -e MYSQL_PASSWORD=${{secrets.mysqlpassword}} \
             -e MYSQL_USER=${{secrets.mysqluser}} \
-            -e MYSQL_DATABASE=${{secrets.mysqldatabase}} \
+            -e MYSQL_DB=${{secrets.mysqldatabase}} \
             ${{secrets.dockerusername}}/python:${GITHUB_SHA::7}
 
           sleep 60
