@@ -23,7 +23,8 @@ jobs:
           docker run -d --network app-net --name mysql \
             -e MYSQL_ROOT_PASSWORD=${{secrets.mysqlpassword}} \
             -e MYSQL_DATABASE=${{secrets.mysqldatabase}} \
-            mysql 
+            mysql
+          sleep 60 
 
           docker run -d -p 5002:5002 --network app-net --name python \
             -e MYSQL_HOST=mysql \
