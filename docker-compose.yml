@@ -21,7 +21,7 @@ services:
          retries: 5
          start_period: 60s   
     
-  sleep 20
+    
 
   frontend:   
     build:

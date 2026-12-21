@@ -17,6 +17,7 @@ jobs:
 
       - name: run and test that app
         run: |
+          docker system prune -a
           pwd
           ls -la .env 2>/dev/null || echo "NO .env"
           docker compose config | grep -E "MYSQL_HOST|MYSQL_USER|MYSQL_PASSWORD|MYSQL_DB|container_name:"
