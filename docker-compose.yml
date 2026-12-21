@@ -1,4 +1,4 @@
-version: "3.8"
+
 services:
   
   mysql:
@@ -7,6 +7,7 @@ services:
     environment:
     
       MYSQL_ROOT_PASSWORD: "root"
+      MYSQL_DATABASE: "devops"
     volumes:
       - /home/oo7/merasql:/var/lib/mysql
       

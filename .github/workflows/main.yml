@@ -14,31 +14,38 @@ jobs:
         with:
           python-version: 3.14
 
-      - name: build docker image
-        run: docker build -t ${{secrets.dockerusername}}/python:${GITHUB_SHA::7} .
 
-      - name: test that app
+      - name: run and test that app
         run: |
-          docker network create app-net -d bridge
-          docker run -d --network app-net --name mysql \
-            -e MYSQL_ROOT_PASSWORD=${{secrets.mysqlpassword}} \
-            -e MYSQL_DATABASE=${{secrets.mysqldatabase}} \
-            mysql
-          sleep 60 
-
-          docker run -d -p 5002:5002 --network app-net --name python \
-            -e MYSQL_HOST=mysql \
-            -e MYSQL_PASSWORD=${{secrets.mysqlpassword}} \
-            -e MYSQL_USER=${{secrets.mysqluser}} \
-            -e MYSQL_DB=${{secrets.mysqldatabase}} \
-            ${{secrets.dockerusername}}/python:${GITHUB_SHA::7}
-
+          docker compose -up -d --build
+          
           sleep 60
           if curl -sf http://127.0.0.1:5002/ > /dev/null; then
            echo "app is running on port 5002"
           else
-           echo " app is not running something happened into app"
-           docker logs python || true
+           echo " app is not running"
+           docker logs pythonfrontend || true
            exit 1
-          fi
+           fi
+      - name: ssh to ec2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{secrets.ec2pubip}}
+          username: ec2-user
+          key: ${{secrets.ec2pemkey}}
+          script: |
+            git clone ${{secrets.repo}} || true
+            cd hmm/
+            docker compose down
+            git pull origin main
+            docker compose up -d --build
+            sleep 20
+            if curl -sf http://127.0.0.1:5002/ > /dev/null; then
+             echo "app is running on port 5002"
+            else
+             echo " app is not running"
+             docker logs pythonfrontend || true
+            exit 1
+            fi
+            
 
