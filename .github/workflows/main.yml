@@ -32,7 +32,7 @@ jobs:
         with:
           host: ${{secrets.ec2pubip}}
           username: ec2-user
-          key: ${{secrets.ec2pemkey}}
+          password: deepaktaliyan
           script: |
             git clone ${{secrets.repo}} || true
             cd hmm/
