@@ -17,7 +17,7 @@ jobs:
 
       - name: run and test that app
         run: |
-          docker compose -up -d --build
+          docker compose up -d --build
           
           sleep 60
           if curl -sf http://127.0.0.1:5002/ > /dev/null; then
